@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal | Unique Tutorials, Kharghar</title>
+<meta name="description" content="The Unique Tutorials student portal: attendance, homework, notes &amp; PDFs, test scores and announcements, all in one place for students and parents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<main id="main">
+  <!-- Login view -->
+  <div id="portalLoginView">
+    <section class="portal-shell">
+      <div class="login-card">
+        <div class="text-center" style="margin-bottom:1.4rem;">
+          <span class="eyebrow" style="justify-content:center;">Student &amp; parent portal</span>
+          <h1 style="font-size:var(--fs-xl);margin-top:0.6rem;">Welcome back</h1>
+          <p class="lead" style="font-size:var(--fs-sm);margin:0.5rem auto 0;">Sign in to see attendance, homework, notes and test scores.</p>
+        </div>
+        <form class="form-card" id="portalLogin" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="p-id">Student ID or mobile</label><input id="p-id" name="id" type="text" required placeholder="e.g. UT-1042" value="UT-1042"></div>
+            <div class="field"><label for="p-pass">Password</label><input id="p-pass" name="pass" type="password" required placeholder="Enter password" value="demo1234"></div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit" style="margin-top:1.2rem;">Sign in to portal</button>
+          <div class="demo-creds"><strong>Demo login:</strong> any details work. Pre-filled with ID <code>UT-1042</code> / password <code>demo1234</code>. Just click sign in.</div>
+        </form>
+        <p class="form-note text-center" style="margin-top:1rem;">Not enrolled yet? <a href="admissions.html#demo">Book a free demo class</a></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- App view -->
+  <div id="portalApp" class="portal-app">
+    <div class="portal-top">
+      <div class="container">
+        <div class="portal-user">
+          <span class="pa">AS</span>
+          <span><span class="pu-name">Aarav Sharma</span><br><span class="pu-meta">Class 10 · SSC · Batch B2 · ID UT-1042</span></span>
+        </div>
+        <button class="btn btn-on-dark" id="portalLogout">Sign out</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="portal-layout">
+        <nav class="portal-nav" aria-label="Portal sections">
+          <button class="active" data-panel="p-dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg> Dashboard</button>
+          <button data-panel="p-attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Attendance</button>
+          <button data-panel="p-homework"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Homework</button>
+          <button data-panel="p-notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Notes &amp; PDFs</button>
+          <button data-panel="p-scores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg> Test scores</button>
+          <button data-panel="p-announce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Announcements</button>
+        </nav>
+
+        <div class="portal-content">
+          <!-- Dashboard -->
+          <section class="portal-panel active" id="p-dashboard">
+            <h2 style="font-size:var(--fs-lg);margin-bottom:1.2rem;">Hi Aarav, here's your week</h2>
+            <div class="portal-cards" style="margin-bottom:1.2rem;">
+              <div class="pmini"><div class="pm-label">Attendance</div><div class="pm-num">94%</div><div class="pm-sub">This term</div></div>
+              <div class="pmini"><div class="pm-label">Average score</div><div class="pm-num">88%</div><div class="pm-sub">Last 5 tests</div></div>
+              <div class="pmini"><div class="pm-label">Homework due</div><div class="pm-num">2</div><div class="pm-sub">This week</div></div>
+              <div class="pmini"><div class="pm-label">Next test</div><div class="pm-num" style="font-size:1.3rem;">Sat</div><div class="pm-sub">Maths · Trigonometry</div></div>
+            </div>
+            <div class="panel-card">
+              <h3>Latest announcements</h3>
+              <div class="ann-item"><div class="ann-date"><div class="d">21</div><div class="m">Jun</div></div><div><strong class="hw-title">Maths unit test on Saturday</strong><div class="hw-due">Chapters: Trigonometry &amp; Quadratic Equations. Bring your geometry box.</div></div></div>
+              <div class="ann-item"><div class="ann-date"><div class="d">19</div><div class="m">Jun</div></div><div><strong class="hw-title">New Science notes uploaded</strong><div class="hw-due">Chapter 6 (Chemical Reactions) PDF is now in Notes.</div></div></div>
+            </div>
+          </section>
+
+          <!-- Attendance -->
+          <section class="portal-panel" id="p-attendance">
+            <h2 style="font-size:var(--fs-lg);margin-bottom:1.2rem;">Attendance</h2>
+            <div class="panel-card">
+              <h3>This term: 94%</h3>
+              <div class="attendance-bar"><span data-bar="94" style="width:0;"></span></div>
+              <p class="form-note">47 of 50 classes attended. 3 absences (1 informed).</p>
+            </div>
+            <div class="panel-card">
+              <h3>Monthly breakdown</h3>
+              <div class="score-row"><span class="sr-subj">April</span><span class="sr-bar"><span data-bar="96" style="width:0;"></span></span><span class="sr-val">96%</span></div>
+              <div class="score-row"><span class="sr-subj">May</span><span class="sr-bar"><span data-bar="90" style="width:0;"></span></span><span class="sr-val">90%</span></div>
+              <div class="score-row"><span class="sr-subj">June</span><span class="sr-bar"><span data-bar="95" style="width:0;"></span></span><span class="sr-val">95%</span></div>
+            </div>
+          </section>
+
+          <!-- Homework -->
+          <section class="portal-panel" id="p-homework">
+            <h2 style="font-size:var(--fs-lg);margin-bottom:1.2rem;">Homework <span class="form-note" style="font-weight:400;">(tap an item to mark done)</span></h2>
+            <div class="panel-card">
+              <div class="hw-item"><span class="hw-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div style="flex:1;"><div class="hw-title">Maths: Exercise 8.2, Q1–Q12</div><div class="hw-due">Due Friday · Trigonometry</div></div><span class="pill-tag due">Due Fri</span></div>
+              <div class="hw-item"><span class="hw-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div style="flex:1;"><div class="hw-title">Science: Diagram of the human heart</div><div class="hw-due">Due Saturday · Biology</div></div><span class="pill-tag due">Due Sat</span></div>
+              <div class="hw-item done"><span class="hw-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div style="flex:1;"><div class="hw-title">English: Essay on "My Role Model"</div><div class="hw-due">Submitted Wednesday</div></div><span class="pill-tag">Done</span></div>
+              <div class="hw-item done"><span class="hw-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div style="flex:1;"><div class="hw-title">Maths: Revision worksheet 5</div><div class="hw-due">Submitted Monday</div></div><span class="pill-tag">Done</span></div>
+            </div>
+          </section>
+
+          <!-- Notes -->
+          <section class="portal-panel" id="p-notes">
+            <h2 style="font-size:var(--fs-lg);margin-bottom:1.2rem;">Notes &amp; PDFs</h2>
+            <div class="panel-card">
+              <h3>Recently uploaded</h3>
+              <div class="notes-grid">
+                <a class="note-file" href="#" onclick="return false;"><span class="fi">PDF</span><span><span class="nf-name">Maths · Trigonometry</span><br><span class="nf-meta">2.1 MB · 19 Jun</span></span><span class="dl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span></a>
+                <a class="note-file" href="#" onclick="return false;"><span class="fi">PDF</span><span><span class="nf-name">Science · Chemical Reactions</span><br><span class="nf-meta">3.4 MB · 19 Jun</span></span><span class="dl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span></a>
+                <a class="note-file" href="#" onclick="return false;"><span class="fi">PDF</span><span><span class="nf-name">English · Grammar revision</span><br><span class="nf-meta">1.2 MB · 14 Jun</span></span><span class="dl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span></a>
+                <a class="note-file" href="#" onclick="return false;"><span class="fi">PDF</span><span><span class="nf-name">Maths · Practice paper 3</span><br><span class="nf-meta">0.9 MB · 10 Jun</span></span><span class="dl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span></a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Scores -->
+          <section class="portal-panel" id="p-scores">
+            <h2 style="font-size:var(--fs-lg);margin-bottom:1.2rem;">Test scores</h2>
+            <div class="panel-card">
+              <h3>Last unit tests (out of 100)</h3>
+              <div class="score-row"><span class="sr-subj">Mathematics</span><span class="sr-bar"><span data-bar="94" style="width:0;"></span></span><span class="sr-val">94</span></div>
+              <div class="score-row"><span class="sr-subj">Science</span><span class="sr-bar"><span data-bar="89" style="width:0;"></span></span><span class="sr-val">89</span></div>
+              <div class="score-row"><span class="sr-subj">English</span><span class="sr-bar"><span data-bar="85" style="width:0;"></span></span><span class="sr-val">85</span></div>
+              <div class="score-row"><span class="sr-subj">Social Studies</span><span class="sr-bar"><span data-bar="82" style="width:0;"></span></span><span class="sr-val">82</span></div>
+              <div class="score-row"><span class="sr-subj">Hindi</span><span class="sr-bar"><span data-bar="88" style="width:0;"></span></span><span class="sr-val">88</span></div>
+            </div>
+          </section>
+
+          <!-- Announcements -->
+          <section class="portal-panel" id="p-announce">
+            <h2 style="font-size:var(--fs-lg);margin-bottom:1.2rem;">Announcements</h2>
+            <div class="panel-card">
+              <div class="ann-item"><div class="ann-date"><div class="d">21</div><div class="m">Jun</div></div><div><strong class="hw-title">Maths unit test on Saturday</strong><div class="hw-due">Chapters: Trigonometry &amp; Quadratic Equations. Reach 10 minutes early.</div></div></div>
+              <div class="ann-item"><div class="ann-date"><div class="d">19</div><div class="m">Jun</div></div><div><strong class="hw-title">New Science notes uploaded</strong><div class="hw-due">Chapter 6 (Chemical Reactions) is now available in Notes &amp; PDFs.</div></div></div>
+              <div class="ann-item"><div class="ann-date"><div class="d">15</div><div class="m">Jun</div></div><div><strong class="hw-title">Parent-teacher meeting on 28 June</strong><div class="hw-due">Slots between 11 AM and 4 PM. Please confirm your time with the office.</div></div></div>
+              <div class="ann-item"><div class="ann-date"><div class="d">10</div><div class="m">Jun</div></div><div><strong class="hw-title">Extra doubt session this Sunday</strong><div class="hw-due">Optional revision for Science, 10 AM–12 PM.</div></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marketing strip below (visible on login view context) -->
+  <section class="section section--tint" style="border-top:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">A demo feature</span>
+        <h2 class="reveal">One portal for students and parents</h2>
+        <p class="lead reveal d1">This is a live preview of the student portal we can set up for the institute. Attendance, homework, notes, scores and announcements, accessible from any phone.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature reveal"><div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Attendance at a glance</h3><p>Parents see exactly which classes were attended, with monthly trends.</p></article>
+        <article class="feature reveal d1"><div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Homework &amp; notes</h3><p>Daily homework and downloadable PDFs, so nothing is ever "forgotten at class".</p></article>
+        <article class="feature reveal d2"><div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><h3>Test scores &amp; progress</h3><p>Every weekly test recorded, so improvement is visible week to week.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
