@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, GraduationCap, MapPin, MessageCircle, Phone, ShieldCheck, Snowflake } from "lucide-react";
+import { ArrowUp, ArrowUpRight, ChevronDown, GraduationCap, MapPin, MessageCircle, Phone, ShieldCheck, Snowflake } from "lucide-react";
 import { AchievementNumber, Header, LocationMap, Reveal } from "@/components/interactive";
 import { clientTodos, MAP_URL, organizationSchema, site, WHATSAPP_URL } from "@/data/site";
 
@@ -28,9 +28,8 @@ export default function Home() {
           <div className="hero-proof"><span className="rating-figure">{site.rating.value}<span aria-hidden="true">★</span></span><span><strong>{site.rating.reviews} {site.rating.label}</strong><span>{site.name} · {site.location}</span></span></div>
         </div>
         <div className="hero-visual">
-          <div className="achievement-panel"><span className="small-label">{site.hero.achievement.label}</span><div className="achievement-number"><span>{site.hero.achievement.value}<span className="achievement-suffix">{site.hero.achievement.suffix}</span></span></div><p>{site.hero.achievement.description}</p><span className="achievement-source">{site.hero.achievement.source}</span><span className="panel-index" aria-hidden="true">{site.ui.panelIndex}</span></div>
-          <PhotoBlock item={clientTodos.photos.hero} className="hero-photo" />
-          <div className="hero-caption"><span>{site.hero.caption}</span><ArrowDown size={17} aria-hidden="true" /></div>
+          <figure className="study-figure"><picture><source media="(max-width: 620px)" srcSet={site.imagery.study.smallSrc} /><img src={site.imagery.study.src} width={site.imagery.study.width} height={site.imagery.study.height} alt={site.imagery.study.alt} fetchPriority="high" decoding="async" /></picture><figcaption title={site.imagery.study.source}>{site.hero.caption}</figcaption></figure>
+          <div className="achievement-panel"><div className="achievement-number"><span>{site.hero.achievement.value}<span className="achievement-suffix">{site.hero.achievement.suffix}</span></span></div><div className="achievement-copy"><p>{site.hero.achievement.description}</p><span className="achievement-source">{site.hero.achievement.source}</span></div></div>
         </div>
       </section>
 
@@ -51,8 +50,7 @@ export default function Home() {
 
       <section id="approach" className="approach section" aria-labelledby="approach-title"><div className="container">
         <Reveal className="approach-intro"><div><Eyebrow>{site.approach.eyebrow}</Eyebrow><h2 id="approach-title">{site.approach.title}</h2></div><div className="approach-aside"><p>{site.approach.description}</p><span><GraduationCap size={21} strokeWidth={1.5} aria-hidden="true" />{site.approach.teacherLabel}</span></div></Reveal>
-        <div className="process-grid">{site.approach.steps.map(step => <Reveal key={step.number} className="process-step"><div className="process-line"><span>{step.number}</span><ArrowUpRight size={20} aria-hidden="true" /></div><p className="small-label">{step.cadence}</p><h3>{step.title}<span>.</span></h3><p>{step.description}</p></Reveal>)}</div>
-        <div className="approach-bottom"><Check size={17} aria-hidden="true" /><span>{site.approach.closing}</span></div>
+        <div className="process-grid">{site.approach.steps.map(step => <Reveal key={step.number} className="process-step"><div className="process-line"><span>{step.number}</span></div><p className="small-label">{step.cadence}</p><h3>{step.title}<span>.</span></h3><p>{step.description}</p></Reveal>)}</div>
       </div></section>
 
       <section id="results" className="section results container" aria-labelledby="results-title">

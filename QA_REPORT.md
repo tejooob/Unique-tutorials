@@ -2,7 +2,7 @@
 
 ## Production build
 
-`npm run build` passed with Next.js 16.3.6, including compilation, TypeScript checking and static export. The home page is prerendered. All fonts are locally bundled WOFF2 files, preloaded through `next/font/local`.
+`npm run build` passed with Next.js 16.3.6, including compilation, TypeScript checking and static export. The home page is prerendered. The current typeface is locally hosted Geist, preloaded through `next/font/local`.
 
 ## Lighthouse
 
@@ -14,9 +14,9 @@ Measured against the final production export served locally with Brotli/gzip com
 | Accessibility | 100 | 100 |
 | Best practices | 100 | 100 |
 | SEO | 100 | 100 |
-| Largest contentful paint | 2.8 s | 0.5 s |
+| Largest contentful paint | 2.5 s | 0.6 s |
 | Cumulative layout shift | 0 | 0 |
-| Total blocking time | 120 ms | 0 ms |
+| Total blocking time | 180 ms | 10 ms |
 
 These are local lab measurements, not a guarantee for every device, network or hosting environment. The private hosted review URL was not separately audited. Use compression and caching on the eventual public host; repeat measurement after adding real photos or substantial content.
 
@@ -27,6 +27,7 @@ Full local audit files: `qa/lighthouse-mobile.html`, `qa/lighthouse-desktop.html
 Checked the actual rendered page at 360, 768 and 1440 CSS pixels in Chromium:
 
 - No horizontal overflow or JavaScript runtime errors.
+- The selected illustrative study image loads at all three widths; computed heading styles confirm Geist.
 - Exactly one H1; all 13 requested parts are present (sticky header, 11 main sections including the trust strip, and footer).
 - All WhatsApp links resolve to the single configured number and exactly the requested prefilled message.
 - Both telephone numbers produce correct `tel:` links.
@@ -37,7 +38,13 @@ Checked the actual rendered page at 360, 768 and 1440 CSS pixels in Chromium:
 - Main content and booking links remain accessible with JavaScript disabled; native disclosures also work without JavaScript.
 - Screenshots reviewed at all requested widths. Motion respects the operating system’s reduced-motion preference.
 
-## Design review and improvements
+## Scale-inspired refinement
+
+Studied Scale’s current typography and spacing, then replaced the ornate serif with locally hosted Geist. Simplified repeated slogan-style copy, reduced decorative labels, removed the fake quotation ornament and process arrows, softened the program panels, and changed the learning sequence to a light surface. Scroll reveals use an 18px translation over 600ms; process rules draw in on entry; the study image has a small hover zoom. All motion respects reduced-motion preferences.
+
+One previously generated study still life is integrated with an illustrative caption. It is served as 43,490-byte desktop and 16,492-byte mobile WebP variants with fixed aspect ratio. Genuine faculty and campus imagery remains pending. The less convincing image option with synthetic handwriting is not used.
+
+## Initial design review and improvements
 
 The initial programs row was too uniform. It was redesigned as two larger school pathways alongside stacked entrance-exam panels. Results use an editorial year panel and unscored board cards; the learning process, campus mosaic, testimonials, FAQ and contact area each use distinct compositions.
 

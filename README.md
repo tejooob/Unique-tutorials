@@ -1,6 +1,6 @@
 # The Unique Tutorials — Sector 20
 
-An editorial admissions website for the Sector 20, Kharghar institute. Built with Next.js App Router, TypeScript, Tailwind CSS and Framer Motion. Exported as static HTML for fast hosting.
+A restrained admissions website for the Sector 20, Kharghar institute. Built with Next.js App Router, TypeScript, Tailwind CSS and Framer Motion. Exported as static HTML for fast hosting.
 
 ## Run locally
 
@@ -22,11 +22,11 @@ Do not import information from another institute with a similar name. Do not add
 ## Design and behavior
 
 - Design tokens live in `src/app/globals.css`: navy `#0B2A6F`, red `#D7263D`, cool white `#F4F6FA`.
-- Instrument Serif and Manrope are bundled locally, optimized and preloaded through `next/font/local`.
+- Geist is bundled locally, optimized and preloaded through `next/font/local`. The September 2026 refinement takes inspiration from Scale’s light sans-serif typography, whitespace and restrained motion; it uses no Scale fonts or media assets.
 - The server renders all factual content and native FAQ disclosures. Small client components handle mobile navigation, motion and the map.
 - Scroll movement and count-up effects respect `prefers-reduced-motion`. No content relies on animation to become visible.
 - The Google Map is an embedded iframe loaded after an explicit click, with a reserved frame to avoid layout shift and a direct directions link beside it.
-- Photos are intentionally labeled solid-color placeholders. Replace them with approved real photography using `next/image`, explicit dimensions and appropriate responsive sizes; configure an image CDN/loader for static exports or supply optimized local formats.
+- The hero uses an AI-generated illustrative study image, explicitly captioned, with pre-optimized 1080px and 640px WebP variants and reserved dimensions. It does not depict the institute. Campus and faculty photographs remain labeled solid-color placeholders awaiting genuine client photos. See `ASSETS.md` for provenance.
 - Every TODO is centralised in the data file. Future editing should preserve factual boundaries and visibility labels until confirmed content is supplied.
 
 ## TODO(client)

@@ -36,7 +36,7 @@ export function Reveal({ children, className = "" }: { children: React.ReactNode
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -35px 0px" });
   const reduced = useReducedMotion();
-  return <LazyMotion features={domAnimation}><m.div ref={ref} className={className} initial={false} animate={{ y: inView || reduced ? 0 : 12 }} transition={{ duration: 0.65, ease: [0.2, 0.65, 0.3, 1] }}>{children}</m.div></LazyMotion>;
+  return <LazyMotion features={domAnimation}><m.div ref={ref} className={className} data-revealed={inView || reduced ? "true" : "false"} initial={false} animate={{ y: inView || reduced ? 0 : 18 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>{children}</m.div></LazyMotion>;
 }
 
 export function AchievementNumber() {
