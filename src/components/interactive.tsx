@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { animate, LazyMotion, domAnimation, m, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { MAP_EMBED_URL, site, WHATSAPP_URL } from "@/data/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -17,16 +19,16 @@ export function Header() {
   }, [open]);
   return <header className="site-header">
     <div className="container header-inner">
-      <a href="#top" className="brand">
+      <a href="/" className="brand">
         <span className="brand-mark" aria-hidden="true">ut<span>.</span></span>
         <span className="brand-copy"><strong>{site.name}</strong><span>{site.tagline}</span></span>
       </a>
-      <nav aria-label={site.ui.mainNav} className="desktop-nav">{site.navigation.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
+      <nav aria-label={site.ui.mainNav} className="desktop-nav">{site.navigation.map(item => <a key={item.href} href={item.href} aria-current={pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : undefined}>{item.label}</a>)}</nav>
       <a className="button button-navy header-cta" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={site.actions.whatsapp}>{site.actions.shortDemo}<MessageCircle size={17} aria-hidden="true" /></a>
       <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? site.actions.closeMenu : site.actions.menu} onClick={() => setOpen(!open)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
     </div>
     <nav id="mobile-navigation" aria-label={site.ui.mobileNav} className="mobile-nav" hidden={!open}>
-      {site.navigation.map(item => <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}<ArrowUpRight size={17} aria-hidden="true" /></a>)}
+      {site.navigation.map(item => <a key={item.href} href={item.href} aria-current={pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}<ArrowUpRight size={17} aria-hidden="true" /></a>)}
       <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{site.actions.demo}<MessageCircle size={17} aria-hidden="true" /></a>
     </nav>
   </header>;

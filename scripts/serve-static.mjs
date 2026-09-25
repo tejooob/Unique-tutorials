@@ -6,7 +6,7 @@ import { brotliCompressSync, gzipSync, constants } from 'node:zlib';
 // A local production-preview server with the compression used by static CDNs.
 const root = path.resolve('out');
 const port = Number(process.env.PORT || 3001);
-const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json', '.txt':'text/plain; charset=utf-8', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.png':'image/png', '.ico':'image/x-icon' };
+const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json', '.txt':'text/plain; charset=utf-8', '.svg':'image/svg+xml', '.woff2':'font/woff2', '.webp':'image/webp', '.png':'image/png', '.ico':'image/x-icon' };
 const server = http.createServer(async (request, response) => {
   try {
     const url = new URL(request.url || '/', 'http://localhost');
