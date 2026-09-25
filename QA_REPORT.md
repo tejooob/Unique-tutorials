@@ -52,3 +52,7 @@ The home page retains its illustrative study still life, visibly labelled as ill
 Latest confirmed details include VII–X all subjects, XI–XII Science, in-house IIT-JEE/NEET, 11 classrooms, batches of 15–20 (maximum 20), two tests each week, extra support lectures, daily school-exam-adapted schedules, end-of-October syllabus completion, year-round classes through final exams, stated holidays, biometric attendance, monthly parent reports, late-arrival notices, a student-only library and student recognition events.
 
 Historical 90%+ statements explicitly cite the 2017–2022 topper boards. 2025 names and scores remain empty and labelled TODO(client). Faculty, testimonials and real photographs remain pending. Commerce remains unconfirmed, the merit concession flag is off and the establishment year is not displayed. Remaining inputs are listed in README.md and centralized in src/data/site.ts.
+
+## Confirmed batch timings update
+
+VII–X: 4:00–8:00 PM. XI–XII Science: 5:00–9:00 PM. The timings are centralized, shown on Home, Courses and Admissions, and included in the FAQ. Only IIT-JEE/NEET-specific timings remain pending. No business opening hours or demo slots were inferred. The production build and targeted timing/layout checks passed at 360, 768 and 1440 pixels. Lighthouse scores above are from the preceding full-site audit.

@@ -41,7 +41,7 @@ Confirmed on 25 September 2026: 11 classrooms, batches of 15–20 (maximum 20), 
 
 1. 2025 toppers: verified names, percentages, boards, photographs and publication permissions.
 2. Faculty: names, subjects, qualifications, experience and approved portraits.
-3. Batch timings: current days and times for each program.
+3. IIT-JEE and NEET batch timings. School schedules are confirmed: VII–X, 4:00–8:00 PM; XI–XII Science, 5:00–9:00 PM.
 4. Fees: the current fee structure for each program.
 5. Authentic parent/student testimonials, attribution and publication consent.
 6. Approved real classroom, centre/exterior, library, faculty, topper-board (2017–2022), Annual Day and extracurricular photos, with permissions.

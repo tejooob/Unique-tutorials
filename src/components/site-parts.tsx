@@ -1,6 +1,6 @@
 import { ArrowUp, ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Header, LocationMap, Reveal } from "@/components/interactive";
-import { learning, MAP_URL, organizationSchema, site, WHATSAPP_URL } from "@/data/site";
+import { batchSchedule, learning, MAP_URL, organizationSchema, site, WHATSAPP_URL } from "@/data/site";
 
 export type Placeholder = { readonly label: string; readonly detail: string };
 
@@ -12,6 +12,9 @@ export function PhotoBlock({ item, className = "" }: { item: Placeholder; classN
   return <div className={`photo-block ${className}`} role="img" aria-label={`${item.label}. ${item.detail}`}><div><p>{item.label}</p><span className="photo-todo">{item.detail}</span></div></div>;
 }
 export function PendingItem({ item }: { item: Placeholder }) { return <div className="pending-item"><h3>{item.label}</h3><p>{item.detail}</p></div>; }
+export function BatchTimings() {
+  return <div className="batch-timings"><h3>{batchSchedule.label}</h3><dl>{[batchSchedule.school, batchSchedule.science].map(batch => <div key={batch.label}><dt>{batch.label}</dt><dd>{batch.hours}</dd></div>)}</dl></div>;
+}
 export function PageLink({ href, children }: { href: string; children: React.ReactNode }) {
   return <a href={href} className="text-link route-link">{children}<ArrowUpRight size={17} aria-hidden="true" /></a>;
 }

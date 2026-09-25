@@ -7,6 +7,12 @@ export function courseEnquiryUrl(course: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`${WHATSAPP_MESSAGE}\n\nCourse: ${course}`)}`;
 }
 
+export const batchSchedule = {
+  label: "Batch timings",
+  school: { label: "Std VII–X", hours: "4:00–8:00 PM" },
+  science: { label: "Std XI–XII Science", hours: "5:00–9:00 PM" },
+} as const;
+
 export const site = {
   name: "The Unique Tutorials",
   tagline: "...the perfect guidance",
@@ -48,8 +54,8 @@ export const site = {
     description: "From all-subject tuition to Science and entrance preparation. Find the program for your child’s next step.",
     inquire: "Discuss this program",
     items: [
-      { number: "01", title: "Std VII–X", subtitle: "Build the foundation", description: "All subjects, with two tests each week and extra lectures for students who need more support.", tags: ["CBSE", "ICSE", "State Board"], className: "foundation" },
-      { number: "02", title: "Std XI–XII", footerTitle: "Std XI–XII Science", subtitle: "Take science further", description: "Science coaching for the next stage of school and the choices that follow.", tags: ["Science"], className: "science" },
+      { number: "01", title: "Std VII–X", subtitle: "Build the foundation", description: "All subjects, with two tests each week and extra lectures for students who need more support.", tags: ["CBSE", "ICSE", "State Board"], timing: batchSchedule.school.hours, className: "foundation" },
+      { number: "02", title: "Std XI–XII", footerTitle: "Std XI–XII Science", subtitle: "Take science further", description: "Science coaching for the next stage of school and the choices that follow.", tags: ["Science"], timing: batchSchedule.science.hours, className: "science" },
       { number: "03", title: "IIT-JEE", subtitle: "For the engineering aspirant", description: "In-house preparation for students working towards the engineering entrance examination.", tags: ["In-house", "Engineering entrance"], className: "jee" },
       { number: "04", title: "NEET", subtitle: "For the medical aspirant", description: "In-house preparation for students working towards the medical entrance examination.", tags: ["In-house", "Medical entrance"], className: "neet" },
     ],
@@ -108,6 +114,7 @@ export const site = {
       { question: "Which classes and boards do you teach?", answer: "We offer all-subject coaching for Std VII–X across CBSE, ICSE and State Board, and Science coaching for Std XI–XII." },
       { question: "Do you offer IIT-JEE and NEET preparation?", answer: "Yes. Both IIT-JEE and NEET preparation are taught in-house at The Unique Tutorials." },
       { question: "Can my child attend a free demo class?", answer: "Yes, free demo classes are available. Book on WhatsApp or call 8080790269 / 9136712616." },
+      { question: "What are the school batch timings?", answer: `${batchSchedule.school.label} classes run from ${batchSchedule.school.hours}. ${batchSchedule.science.label} classes run from ${batchSchedule.science.hours}. Contact the centre to arrange a free demo.` },
       { question: "How will I stay informed about my child’s progress?", answer: "Students take two tests each week. Parents receive monthly test reports and can discuss progress at regular PTMs. Biometric arrival and departure records are shared at month end, and late arrivals are notified in the WhatsApp group." },
       { question: "How large are the batches?", answer: "Batches have 15–20 students, with a maximum of 20, so teachers can focus on each child." },
       { question: "What facilities are available at the centre?", answer: "The centre has 11 AC classrooms, CCTV across the premises, biometric attendance and a separate library exclusively for our students." },
@@ -124,7 +131,7 @@ export const site = {
 export const clientTodos = {
   toppers2025: { label: "2025 toppers", detail: "TODO(client): supply verified student names, percentages, board tags, photos and permission to publish.", boards: ["CBSE", "ICSE", "State Board"] },
   faculty: { label: "Faculty profiles", detail: "TODO(client): supply faculty names, subjects, qualifications, experience and approved portraits." },
-  batchTimings: { label: "Batch timings", detail: "TODO(client): confirm current days and times for each program." },
+  entranceTimings: { label: "IIT-JEE & NEET batch timings", detail: "TODO(client): confirm batch timings for IIT-JEE and NEET." },
   fees: { label: "Fees", detail: "TODO(client): confirm the current fee structure for each program." },
   testimonials: { label: "Parent & student experiences", detail: "TODO(client): supply authentic testimonials and consent to publish. No testimonials have been added." },
   photos: {
@@ -180,7 +187,7 @@ export const pageContent = {
   courseSupportTitle: "Support around every class.",
   courseSupport: ["Batches of 15–20 students, maximum 20", "Two tests each week and monthly reports", "Extra lectures for students needing support", "Regular parent–teacher meetings"],
   courseDiscuss: "Enquire about this course",
-  courseAvailability: "Current batch timings and fees are confirmed by the centre. Ask us about the course and school schedule that fit your child.",
+  courseAvailability: "School batch timings are listed here. Contact the centre about IIT-JEE and NEET schedules, demo availability and fees.",
   aboutFaculty: "Meet the teachers",
   resultsArchiveTitle: "A record across three boards.",
   resultsPendingTitle: "2025 topper details",
@@ -191,16 +198,16 @@ export const pageContent = {
   reviewsPrompt: "A free demo is a chance to see the teaching, meet us and discuss your child’s needs.",
   galleryCategories: ["Classrooms", "Centre", "Student library", "Achievements", "Annual Day", "Activities"],
   contactVisitTitle: "Planning your visit?",
-  contactVisit: "Call or send a WhatsApp message to arrange a free demo and confirm the current batch timings before you come.",
+  contactVisit: "Call or send a WhatsApp message to arrange a free demo before you come.",
   contactVisitAction: "Plan your free demo",
   admissionsProcessTitle: "From your first question to the right class.",
   admissionsProcess: [
     { number: "01", title: "Share your child’s needs", description: "Choose the class, board and study goal below, then send your enquiry on WhatsApp." },
     { number: "02", title: "Arrange a free demo", description: "Speak with the centre to confirm availability and a suitable demo class." },
-    { number: "03", title: "Discuss the next step", description: "Ask about the current batch timings and fees before deciding on admission." },
+    { number: "03", title: "Discuss the next step", description: "Review the batch timings and ask about fees before deciding on admission." },
   ],
   admissionsDetailsTitle: "Before you decide",
-  admissionsDetails: "The centre will confirm demo availability, batch timings and fees directly. Opening WhatsApp prepares your enquiry; your place is confirmed by the institute.",
+  admissionsDetails: "School batch timings are listed here. The centre will confirm demo availability, entrance-batch schedules and fees directly. Opening WhatsApp prepares your enquiry; your place is confirmed by the institute.",
 } as const;
 
 export const admissionGuide = {
@@ -228,7 +235,7 @@ export const admissionGuide = {
   summaryIntro: "Check your selections, then open WhatsApp. You can edit the message there before sending it.",
   summaryLabels: ["Class", "Board", "Study goal"],
   messageLabel: "Message preview",
-  availabilityNote: "The centre will reply to confirm demo availability, timings and fees.",
+  availabilityNote: "The centre will reply to confirm demo availability and fees.",
   alternative: "Prefer to speak with us?",
   progressLabel: "Enquiry progress",
   stepLabel: "Step",

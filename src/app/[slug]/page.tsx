@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { AchievementNumber, Reveal } from "@/components/interactive";
 import { AdmissionGuide } from "@/components/admission-guide";
-import { ContactDetails, DemoBand, DemoLink, Eyebrow, LearningStats, PageLink, PendingItem, PhotoBlock } from "@/components/site-parts";
+import { BatchTimings, ContactDetails, DemoBand, DemoLink, Eyebrow, LearningStats, PageLink, PendingItem, PhotoBlock } from "@/components/site-parts";
 import { clientTodos, courseEnquiryUrl, learning, pageContent, pages, PageSlug, site, WHATSAPP_URL } from "@/data/site";
 
 export const dynamicParams = false;
@@ -29,9 +29,9 @@ function AboutPage() {
 
 function CoursesPage() {
   return <>
-    <section className="container course-directory" aria-label={pageContent.courseIntro}>{site.programs.items.map(program => <Reveal key={program.className} className="course-row"><div className="course-heading"><span className="course-index">{program.number}</span><h2>{"footerTitle" in program ? program.footerTitle : program.title}</h2><div className="tags">{program.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><div className="course-description"><h3>{program.subtitle}</h3><p>{program.description}</p><a className="text-link" href={courseEnquiryUrl("footerTitle" in program ? program.footerTitle : program.title)} target="_blank" rel="noopener noreferrer">{pageContent.courseDiscuss}<ArrowUpRight size={17} aria-hidden="true" /></a></div></Reveal>)}</section>
+    <section className="container course-directory" aria-label={pageContent.courseIntro}>{site.programs.items.map(program => <Reveal key={program.className} className="course-row"><div className="course-heading"><span className="course-index">{program.number}</span><h2>{"footerTitle" in program ? program.footerTitle : program.title}</h2>{"timing" in program && <p className="program-timing">{program.timing}</p>}<div className="tags">{program.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div><div className="course-description"><h3>{program.subtitle}</h3><p>{program.description}</p><a className="text-link" href={courseEnquiryUrl("footerTitle" in program ? program.footerTitle : program.title)} target="_blank" rel="noopener noreferrer">{pageContent.courseDiscuss}<ArrowUpRight size={17} aria-hidden="true" /></a></div></Reveal>)}</section>
     <section className="soft-section"><div className="container editorial-split"><h2>{pageContent.courseSupportTitle}</h2><ul className="support-list">{pageContent.courseSupport.map(item => <li key={item}>{item}</li>)}</ul></div></section>
-    <section className="container page-section editorial-split"><div><h2>{site.programs.detailsTitle}</h2><p className="section-lead">{pageContent.courseAvailability}</p><PageLink href="/admissions/">{pages.admissions.label}</PageLink></div><div className="details-stack">{[clientTodos.batchTimings, clientTodos.fees, clientTodos.commerce].map(item => <PendingItem key={item.label} item={item} />)}{clientTodos.meritConcession.enabled && <PendingItem item={clientTodos.meritConcession} />}</div></section>
+    <section className="container page-section editorial-split"><div><h2>{site.programs.detailsTitle}</h2><p className="section-lead">{pageContent.courseAvailability}</p><PageLink href="/admissions/">{pages.admissions.label}</PageLink></div><div className="details-stack"><BatchTimings />{[clientTodos.entranceTimings, clientTodos.fees, clientTodos.commerce].map(item => <PendingItem key={item.label} item={item} />)}{clientTodos.meritConcession.enabled && <PendingItem item={clientTodos.meritConcession} />}</div></section>
   </>;
 }
 
@@ -54,7 +54,7 @@ function GalleryPage() {
 }
 
 function AdmissionsPage() {
-  return <><section className="container admissions-layout"><div className="admission-process"><h2>{pageContent.admissionsProcessTitle}</h2><ol>{pageContent.admissionsProcess.map(item => <li key={item.number}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol></div><AdmissionGuide /></section><section className="container page-section border-top editorial-split"><div><h2>{pageContent.admissionsDetailsTitle}</h2><p className="section-lead">{pageContent.admissionsDetails}</p></div><div className="details-stack"><PendingItem item={clientTodos.batchTimings} /><PendingItem item={clientTodos.fees} /></div></section></>;
+  return <><section className="container admissions-layout"><div className="admission-process"><h2>{pageContent.admissionsProcessTitle}</h2><ol>{pageContent.admissionsProcess.map(item => <li key={item.number}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol></div><AdmissionGuide /></section><section className="container page-section border-top editorial-split"><div><h2>{pageContent.admissionsDetailsTitle}</h2><p className="section-lead">{pageContent.admissionsDetails}</p></div><div className="details-stack"><BatchTimings /><PendingItem item={clientTodos.entranceTimings} /><PendingItem item={clientTodos.fees} /></div></section></>;
 }
 
 function ContactPage() {

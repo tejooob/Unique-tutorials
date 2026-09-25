@@ -735,6 +735,13 @@ h2 { font-size:clamp(2.25rem,3.7vw,3.4rem); line-height:1.1; }
 .mobile-nav a[aria-current="page"] { color:var(--red); }
 .route-link { margin-top:28px; font-weight:500; }
 .pending-item h3 { font-size:15px; font-weight:500; line-height:1.5; }
+.program-timing { margin-top:16px; font-size:15px; font-weight:500; color:var(--navy); }
+.batch-timings h3 { font-size:17px; font-weight:500; }
+.batch-timings dl { margin:14px 0 0; }
+.batch-timings dl>div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 20px; border-bottom:1px solid var(--line); padding-block:13px; }
+.batch-timings dt { font-size:15px; }
+.batch-timings dd { margin:0; font-size:15px; font-weight:500; color:var(--navy); white-space:nowrap; }
+.admission-body>.batch-timings { max-width:620px; margin-top:24px; }
 .learning-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:35px; padding-bottom:50px; margin-bottom:48px; border-bottom:1px solid var(--line); }
 .learning-stats>div { border-left:1px solid var(--line); padding-left:30px; }
 .learning-stats>div:first-child { border-left:0; padding-left:0; }

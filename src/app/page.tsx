@@ -1,6 +1,6 @@
 import { ArrowUpRight, BookOpen, ChevronDown, GraduationCap, Phone, ShieldCheck, Snowflake } from "lucide-react";
 import { AchievementNumber, LocationMap, Reveal } from "@/components/interactive";
-import { DemoLink, Eyebrow, LearningStats, PageLink, PendingItem, PhotoBlock } from "@/components/site-parts";
+import { BatchTimings, DemoLink, Eyebrow, LearningStats, PageLink, PendingItem, PhotoBlock } from "@/components/site-parts";
 import { clientTodos, learning, MAP_URL, pageContent, site, WHATSAPP_URL } from "@/data/site";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -32,9 +32,9 @@ export default function Home() {
         <Reveal className="section-heading"><div><Eyebrow>{site.programs.eyebrow}</Eyebrow><h2 id="programs-title">{site.programs.title}</h2></div><p>{site.programs.description}</p></Reveal>
         <div className="program-grid">{site.programs.items.map((program) => <Reveal key={program.number} className={`program-card ${program.className}`}>
           <div className="program-top"><span className="program-number">{program.number}</span><a className="circle-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={`${site.programs.inquire}: ${program.title}`}><ArrowUpRight size={23} aria-hidden="true" /></a></div>
-          <p className="program-subtitle">{program.subtitle}</p><h3>{program.title}</h3><p className="program-description">{program.description}</p><div className="tags">{program.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+          <p className="program-subtitle">{program.subtitle}</p><h3>{program.title}</h3><p className="program-description">{program.description}</p>{"timing" in program && <p className="program-timing">{program.timing}</p>}<div className="tags">{program.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         </Reveal>)}</div>
-        <PageLink href="/courses/">{pageContent.homeLinks.courses}</PageLink><details className="admission-details"><summary><span>{site.programs.detailsTitle}</span><ChevronDown size={19} aria-hidden="true" /></summary><div className="admission-body"><p>{site.programs.detailsIntro}</p><div className="pending-grid">{[clientTodos.batchTimings, clientTodos.fees, clientTodos.commerce].map(item => <PendingItem key={item.label} item={item} />)}{clientTodos.meritConcession.enabled && <PendingItem item={clientTodos.meritConcession} />}</div><a className="text-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{site.actions.shortDemo}<ArrowUpRight size={17} aria-hidden="true" /></a></div></details>
+        <PageLink href="/courses/">{pageContent.homeLinks.courses}</PageLink><details className="admission-details"><summary><span>{site.programs.detailsTitle}</span><ChevronDown size={19} aria-hidden="true" /></summary><div className="admission-body"><p>{site.programs.detailsIntro}</p><BatchTimings /><div className="pending-grid">{[clientTodos.entranceTimings, clientTodos.fees, clientTodos.commerce].map(item => <PendingItem key={item.label} item={item} />)}{clientTodos.meritConcession.enabled && <PendingItem item={clientTodos.meritConcession} />}</div><a className="text-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{site.actions.shortDemo}<ArrowUpRight size={17} aria-hidden="true" /></a></div></details>
       </section>
 
       <section id="approach" className="approach section" aria-labelledby="approach-title"><div className="container">
