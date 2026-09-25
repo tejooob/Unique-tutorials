@@ -1,14 +1,8 @@
-# OS / editor
-.DS_Store
-Thumbs.db
-desktop.ini
-.vscode/
-.idea/
-
-# Node (none required, but just in case)
 node_modules/
-npm-debug.log*
-
-# Build / temp artifacts
-.shots/
-*.log
+.next/
+out/
+.sites-runtime/
+*.tsbuildinfo
+.env*
+!.env.example
+qa/
